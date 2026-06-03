@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: monospace;
+  color: #c2eed5;
+  background-color: #030a08;
+  background-image: linear-gradient(rgba(18, 48, 38, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 48, 38, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.hud-header {
+  position: fixed;
+  top: 15px; left: 15px; right: 15px;
+  z-index: 100;
+  background: rgba(4, 15, 12, 0.95);
+  border: 1px solid #2ecc71;
+  border-radius: 8px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hud-logo { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #2ecc71; }
+.hud-logo__img { width: 32px; height: 32px; border-radius: 50%; }
+.hud-menu { display: flex; gap: 10px; }
+
+.hud-menu__link {
+  font-size: 13px; font-weight: bold; padding: 8px 16px; color: #6eb393; transition: 0.2s; border-radius: 4px;
+}
+.hud-menu__link:hover, .hud-menu__link.is-active { color: #030a08; background: #2ecc71; }
+
+.viewport-container { max-width: 1100px; margin: 120px auto 40px; padding: 0 20px; display: flex; flex-direction: column; gap: 50px; }
+
+.hud-frame { background: #061310; border: 1px solid rgba(46, 204, 113, 0.2); padding: 40px; border-radius: 8px; }
+h1 { margin: 0 0 15px; font-size: 42px; color: #ffffff; }
+.accent-text { color: #2ecc71; text-shadow: 0 0 10px rgba(46, 204, 113, 0.3); }
+.terminal-text { font-size: 16px; line-height: 1.6; color: #a4d4b8; }
+
+.section-tech h2 { margin: 0 0 20px; font-size: 22px; color: #ffffff; border-bottom: 1px dashed #1a4a3a; padding-bottom: 10px; }
+.tech-grid { display: flex; flex-direction: column; gap: 12px; }
+.tech-node { background: #061310; border: 1px solid #102e24; border-left: 4px solid #2ecc71; padding: 20px; border-radius: 0 8px 8px 0; transition: 0.2s; }
+.tech-node:hover { background: #091c17; border-color: #2ecc71; }
+.tech-node h3 { margin: 0 0 5px; color: #ffffff; font-size: 18px; }
+.tech-node p { margin: 0; font-size: 14px; color: #a4d4b8; }
+
+.terminal-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.cyber-card { background: #061310; border: 1px solid #102e24; border-radius: 8px; overflow: hidden; transition: 0.2s; }
+.cyber-card:hover { border-color: #2ecc71; }
+.cyber-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.cyber-card__meta { padding: 15px; }
+.cyber-card__meta h3 { margin: 0 0 5px; font-size: 15px; color: #2ecc71; }
+.cyber-card__meta p { margin: 0; font-size: 13px; color: #a4d4b8; }
+
+.support-terminal { border: 1px solid #1a4a3a; background: #040f0c; border-radius: 8px; }
+.support-terminal__body { padding: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+.support-terminal__body h3 { margin: 0 0 10px; color: #ffffff; }
+.support-terminal__body p { margin: 0; font-size: 14px; color: #a4d4b8; }
+.support-terminal__buttons { display: flex; flex-direction: column; gap: 8px; }
+
+.cyber-button { padding: 12px; text-align: center; font-size: 12px; font-weight: bold; border: 1px solid #2ecc71; background: transparent; color: #2ecc71; border-radius: 4px; transition: 0.2s; }
+.cyber-button:hover { background: #2ecc71; color: #030a08; }
+
+.cyber-footer { margin-top: 40px; border-top: 1px solid #102e24; padding: 20px; display: flex; justify-content: space-between; font-size: 11px; color: #416e58; }
+
+@media (max-width: 768px) {
+  .hud-header { flex-direction: column; gap: 10px; position: static; }
+  .viewport-container { margin-top: 20px; gap: 35px; }
+  .terminal-gallery { grid-template-columns: 1fr; }
+  .support-terminal__body { grid-template-columns: 1fr; gap: 20px; }
+}
